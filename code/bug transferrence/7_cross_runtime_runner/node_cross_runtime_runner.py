@@ -4,11 +4,18 @@ import subprocess
 import time
 import select
 
-INPUT_FILE = "good_repro_300_translated.json"
-OUTPUT_FILE = "300_cross_op.json"
+cwd = os.getcwd() 
+INPUT_FILE = os.path.join(cwd,  "../","json", "6_poc_translated", "node","poc_node_translated.json")
+OUTPUT_FILE = os.path.join(cwd,  "../","json", "7_poc_cross_runop", "node","poc_node_crossop.json")
 
-DENO_BASE = "temp_deno"
-BUN_BASE = "temp_bun"
+#INPUT_FILE = "good_repro_300_translated.json"
+#OUTPUT_FILE = "300_cross_op.json"
+
+DENO_BASE = os.path.join(cwd,  "../","json", "6_poc_translated", "node","temp_deno")
+BUN_BASE = os.path.join(cwd,  "../","json", "6_poc_translated", "node","temp_bun")
+
+#DENO_BASE = "temp_deno"
+#BUN_BASE = "temp_bun"
 
 
 def run(cmd, cwd, timeout=30):

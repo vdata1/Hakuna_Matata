@@ -1,11 +1,17 @@
 # Extract good reproductions from verifier output into new file 
 
 import json
+import os 
 from pathlib import Path
 
 # Input and output file paths
-input_file = Path("poc_300_verified.json")
-output_file = Path("good_repro_300.json")
+#input_file = Path("poc_300_verified.json")
+#output_file = Path("good_repro_300.json")
+cwd = os.getcwd()
+input_file = os.path.join(cwd,  "../","json", "5_poc_verified", "poc_deno_verified.json")
+output_file = os.path.join(cwd,  "../","json", "5_poc_verified", "poc_deno_goodrepro.json")
+
+
 
 # Load the JSON data
 with input_file.open("r", encoding="utf-8") as f:

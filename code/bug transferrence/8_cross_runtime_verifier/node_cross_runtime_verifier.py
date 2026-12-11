@@ -1,8 +1,13 @@
 import json
 from openai import OpenAI
+import os 
 
-INPUT_FILE = "200_cross_op.json"
-OUTPUT_FILE = "200_cross_verified.json"
+cwd = os.getcwd() 
+
+INPUT_FILE = os.path.join(cwd,  "../","json", "7_poc_cross_runop", "node","poc_node_crossop.json")
+OUTPUT_FILE = os.path.join(cwd,  "../","json", "8_crossverifier", "poc_node_crossverified.json")
+#INPUT_FILE = "200_cross_op.json"
+#OUTPUT_FILE = "200_cross_verified.json"
 
 total_prompt_tokens = 0
 total_completion_tokens = 0

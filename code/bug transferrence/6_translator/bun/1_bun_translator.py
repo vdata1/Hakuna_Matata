@@ -5,8 +5,15 @@ from openai import OpenAI, RateLimitError
 
 # Configuration 
 MODEL = "gpt-5.1"
-INPUT_FILE = "good_repro_600.json"
-OUTPUT_FILE = "poc_600_translated.json"
+
+
+#INPUT_FILE = "good_repro_600.json"
+#OUTPUT_FILE = "poc_600_translated.json"
+
+cwd = os.getcwd()
+INPUT_FILE = os.path.join(cwd,  "../","json", "5_poc_verified", "poc_node_goodrepro.json")
+OUTPUT_FILE = os.path.join(cwd,  "../","json", "6_poc_translated", "bun","poc_bun_translated.json")
+
 INPUT_PRICE_PER_1M = 1.25
 OUTPUT_PRICE_PER_1M = 10
 client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"))

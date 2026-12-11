@@ -6,11 +6,16 @@ import shlex
 import os
 import re
 
-INPUT_FILE = "good_repro_300.json"
-OUTPUT_FILE = "good_repro_300_translated.json"
+cwd = os.getcwd() 
 
-BUN_BASE_DIR = "temp_bun"
+INPUT_FILE = os.path.join(cwd,  "../","json", "5_poc_verified", "poc_node_goodrepro.json")
+OUTPUT_FILE = os.path.join(cwd,  "../","json", "6_poc_translated", "node","poc_node_translated.json")
 
+#INPUT_FILE = "good_repro_300.json"
+#OUTPUT_FILE = "good_repro_300_translated.json"
+
+#BUN_BASE_DIR = "temp_bun"
+BUN_BASE_DIR = os.path.join(cwd, "../", "json", "6_poc_translated", "node","temp_bun")
 
 FILE_REGEX = re.compile(r".+\.(?:js|mjs|cjs)$", re.IGNORECASE)
 

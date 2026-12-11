@@ -6,7 +6,7 @@ import os
 cwd = os.getcwd()
 
 TOKEN = "insert_token"
-OUTPUT_FILE = os.path.join(cwd, "json", "1_initial", "deno_bugs_with_comments.json")
+OUTPUT_FILE = os.path.join(cwd, "../","json", "1_initial", "deno_bugs_with_comments.json")
 
 HEADERS = {
     "Authorization": f"Bearer {TOKEN}",

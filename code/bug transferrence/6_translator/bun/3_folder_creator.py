@@ -7,11 +7,20 @@ import subprocess
 import select
 import shutil
 from pathlib import Path
+import os 
 
 # Configuration 
-INPUT_FILE = "poc_600_filtered.json"
-OUTPUT_FILE = "poc_600_foldercreated.json"
-TEMP_DIR = "temp_node"
+cwd = os.getcwd()
+INPUT_FILE = os.path.join(cwd,  "../","json", "6_poc_translated", "bun","poc_bun_translated2.json")
+OUTPUT_FILE = os.path.join(cwd,  "../","json", "6_poc_translated", "bun","poc_bun_foldercreated.json")
+TEMP_DIR = os.path.join(cwd,  "../","json", "6_poc_translated", "bun","temp_node")
+#TEMP_DIR = "temp_node"
+
+
+#INPUT_FILE = "poc_600_filtered.json"
+#OUTPUT_FILE = "poc_600_foldercreated.json"
+
+#TEMP_DIR = "temp_node"
 
 
 def clean_deno_commands(deno_cmds: dict) -> dict:

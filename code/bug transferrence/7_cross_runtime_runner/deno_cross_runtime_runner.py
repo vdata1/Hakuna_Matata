@@ -8,9 +8,18 @@ import shutil
 from pathlib import Path
 
 # Configuration 
-INPUT_FILE = "poc_600_filtered.json"
-OUTPUT_FILE = "poc_600_executed.json"
-TEMP_DIR = "temp_node"
+cwd = os.getcwd() 
+INPUT_FILE = os.path.join(cwd,  "../","json", "6_poc_translated", "deno","poc_deno_translated.json")
+OUTPUT_FILE = os.path.join(cwd,  "../","json", "7_poc_cross_runop", "deno","poc_deno_crossop.json")
+
+#INPUT_FILE = "good_repro_300_translated.json"
+#OUTPUT_FILE = "300_cross_op.json"
+
+TEMP_DIR = os.path.join(cwd,  "../","json", "6_poc_translated", "deno","temp_node")
+
+#INPUT_FILE = "poc_600_filtered.json"
+#OUTPUT_FILE = "poc_600_executed.json"
+#TEMP_DIR = "temp_node"
 
 
 # if command endswith & enclose it within &

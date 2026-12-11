@@ -5,8 +5,8 @@ import os
 
 cwd = os.getcwd()
 labels = os.path.join(cwd,"relevant_labels.txt")
-input_path = os.path.join(cwd,"json","1_initial","bun_bugs.json")
-output_path = os.path.join(cwd,"json","2_relevant","bun_relevant_bugs.json")
+input_path = os.path.join(cwd, "../","json","1_initial","deno_bugs_with_comments.json")
+output_path = os.path.join(cwd,"../","json","2_relevant","deno_relevant_bugs.json")
 
 with open(labels, "r", encoding="utf-8") as f:
     valid_labels = set(label.strip().lower() for label in f if label.strip())

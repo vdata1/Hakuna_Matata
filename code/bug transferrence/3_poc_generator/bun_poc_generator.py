@@ -6,8 +6,8 @@ import select
 
 # PATHS
 cwd = os.getcwd()
-input_file = os.path.join(cwd, "600_random.json")
-output_file = os.path.join(cwd, "output", "poc_600.json")
+input_file = os.path.join(cwd, "../","json","2_relevant","bun_filtered2.json")
+output_file = os.path.join(cwd,  "../","json", "3_poc", "poc_bun.json")
 MODEL = "gpt-5.1"
 client = OpenAI()
 

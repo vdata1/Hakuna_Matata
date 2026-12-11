@@ -2,9 +2,29 @@
 
 import os
 import json
+import shutil
 
-ROOT_DIR = "temp_deno"
-MAP_FILE = "map.json"
+cwd = os.getcwd() 
+
+TEMP_NODE_DIR = os.path.join(cwd,  "../","json", "4_poc_op","node", "temp")
+ROOT_DIR = os.path.join(cwd, "../", "json", "6_poc_translated", "node","temp_deno")
+BUN_DIR = os.path.join(cwd, "../", "json", "6_poc_translated", "node","temp_bun")
+
+# Remove temp_deno if it already exists
+if os.path.exists(ROOT_DIR):
+    shutil.rmtree(ROOT_DIR)
+
+if os.path.exists(BUN_DIR):
+    shutil.rmtree(BUN_DIR)
+
+
+# Copy temp_node to temp_deno
+shutil.copytree(TEMP_NODE_DIR, ROOT_DIR)
+shutil.copytree(TEMP_NODE_DIR, BUN_DIR)
+
+#ROOT_DIR = "temp_deno"
+
+MAP_FILE = os.path.join(cwd,'../','map.json')
 VALID_EXTENSIONS = (".mjs")
 
 updated_files = 0

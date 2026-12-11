@@ -1,7 +1,12 @@
 import json
+import os 
 
-INPUT_FILE = "poc_600_translated.json"
-OUTPUT_FILE = "poc_600_filtered.json"
+#INPUT_FILE = "poc_600_translated.json"
+#OUTPUT_FILE = "poc_600_filtered.json"
+cwd = os.getcwd()
+INPUT_FILE = os.path.join(cwd,  "../","json", "6_poc_translated", "bun","poc_bun_translated.json")
+OUTPUT_FILE = os.path.join(cwd,  "../","json", "6_poc_translated", "bun","poc_bun_translated2.json")
+
 
 def has_translation_issue(entry):
     translation = entry.get("LLM_translation", {})

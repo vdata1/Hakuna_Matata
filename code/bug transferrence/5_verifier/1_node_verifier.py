@@ -4,8 +4,11 @@ import time
 from openai import OpenAI, RateLimitError
 
 # CONFIG
-INPUT_FILE = "poc_300_runop.json"
-OUTPUT_FILE = "poc_300_verified.json"
+cwd = os.getcwd()
+INPUT_FILE = os.path.join(cwd,  "../","json", "4_poc_op", "poc_node_op.json")
+OUTPUT_FILE = os.path.join(cwd,  "../","json", "5_poc_verified", "poc_node_verified.json")
+#INPUT_FILE = "poc_300_runop.json"
+#OUTPUT_FILE = "poc_300_verified.json"
 MODEL = "gpt-5.1"
 
 

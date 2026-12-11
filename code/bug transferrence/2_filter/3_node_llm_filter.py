@@ -4,8 +4,12 @@ from pathlib import Path
 from openai import OpenAI
 
 # CONFIG
-INPUT_FILE = "node_updated2.json"
-OUTPUT_FILE = "filtered_issues.json"
+#INPUT_FILE = "node_updated2.json"
+#OUTPUT_FILE = "filtered_issues.json"
+cwd = os.getcwd()
+INPUT_FILE = os.path.join(cwd, "../","json","2_relevant","node_filtered.json")
+OUTPUT_FILE = os.path.join(cwd, "../","json","2_relevant","node_filtered2.json")
+
 BATCH_SAVE_EVERY = 50  # save output every 50 issues
 LLM_MODEL = "gpt-5.1"
 MAX_TOKENS = 150

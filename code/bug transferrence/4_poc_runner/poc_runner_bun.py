@@ -4,11 +4,16 @@ import shutil
 from pathlib import Path
 import re
 import time
+import os 
 import select
 
-INPUT = "poc_300.json"
-OUTPUT = "poc_300_runop.json"
-TEMP = Path("temp")
+#INPUT = "poc_300.json"
+#OUTPUT = "poc_300_runop.json"
+cwd = os.getcwd()
+INPUT = os.path.join(cwd,  "../","json", "3_poc", "poc_bun.json")
+OUTPUT = os.path.join(cwd,  "../","json", "4_poc_op", "poc_bun_op.json")
+TEMP = os.path.join(cwd,  "../","json", "4_poc_op","bun", "temp")
+#TEMP = Path("temp")
 
 TEMP.mkdir(exist_ok=True)
 

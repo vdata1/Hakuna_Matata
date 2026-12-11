@@ -4,8 +4,12 @@ import time
 from openai import OpenAI, RateLimitError
 
 # CONFIG
-INPUT_FILE = "poc_600_runop.json"
-OUTPUT_FILE = "poc_600_verified.json"
+cwd = os.getcwd()
+INPUT_FILE = os.path.join(cwd,  "../","json", "4_poc_op", "poc_deno_op.json")
+OUTPUT_FILE = os.path.join(cwd,  "../","json", "5_poc_verified", "poc_deno_verified.json")
+
+#INPUT_FILE = "poc_600_runop.json"
+#OUTPUT_FILE = "poc_600_verified.json"
 MODEL = "gpt-5.1"
 
 
@@ -58,9 +62,9 @@ def fetch_stream_with_retry(messages, model=MODEL, max_retries=5, base_delay=2):
         except Exception as e:
             err_str = str(e)
 
-            if "context_length_exceeded" in err_str or "string too long" in err_str:
+            if "context_length_exceeded" in err_str:
                 print("Skipping issue due to context length limit")
-                return None  
+                return None 
 
             print("Fatal API error, writing partial results:", e)
             with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
@@ -150,7 +154,7 @@ for issue in issues:
     else:
         verdict = response.split()[0].lower()
 
-    # FALLBACK
+    # FALLBACK 
     if verdict not in counts:
         verdict = "bad_repro"
 
@@ -177,4 +181,3 @@ input_cost = (total_prompt_tokens / 1000000) * INPUT_PRICE_PER_1M
 output_cost = (total_completion_tokens / 1000000) * OUTPUT_PRICE_PER_1M
 
 print("Estimated cost: $", input_cost + output_cost)
-

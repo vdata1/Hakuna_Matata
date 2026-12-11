@@ -3,8 +3,12 @@ import os
 
 cwd = os.getcwd()
 label_path = os.path.join(cwd,"irrelevant_labels.txt")
-INPUT_FILE = "node_updated.json"
-OUTPUT_FILE = "node_updated2.json"
+
+INPUT_FILE = os.path.join(cwd, "../","json","2_relevant","bun_relevant_bugs.json")
+OUTPUT_FILE = os.path.join(cwd, "../","json","2_relevant","bun_filtered.json")
+
+#INPUT_FILE = "node_updated.json"
+#OUTPUT_FILE = "node_updated2.json"
 
 with open(label_path, "r", encoding="utf-8") as f:
     invalid_labels = set(label.strip().lower() for label in f if label.strip())
